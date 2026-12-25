@@ -10,3 +10,7 @@ Preview-*/
 Review-*/
 /preview.png
 /test-*.png
+
+# Local documents for trying out each version
+/Markdown-Vista-*.md
+/Vi-du.md
