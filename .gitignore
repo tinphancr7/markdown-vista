@@ -1,0 +1,12 @@
+node_modules/
+
+# Packed releases, made by pack.ps1
+Dist/
+*.zip
+
+# Local copies and screenshots
+Backup-*/
+Preview-*/
+Review-*/
+/preview.png
+/test-*.png

@@ -1,0 +1,57 @@
+{
+  "manifestVersion": 2,
+  "id": "markdown-vista",
+  "name": "Markdown Vista",
+  "version": "2.3.0",
+  "description": "Read, navigate and edit Markdown offline: split view with a formatting toolbar, search, tickable checklists, Mermaid, KaTeX and export. English and Vietnamese.",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "cover": {
+    "path": "media/cover.jpg",
+    "alt": "Markdown Vista showing a hiking plan in light preview and dark split view"
+  },
+  "screenshots": [
+    {
+      "path": "media/light.png",
+      "alt": "Preview with contents, a callout and a Mermaid diagram",
+      "caption": "Preview with contents"
+    },
+    {
+      "path": "media/dark.png",
+      "alt": "Dark theme with the Markdown editor beside the preview",
+      "caption": "Split view"
+    },
+    {
+      "path": "media/find.png",
+      "alt": "Search results highlighted in the Ivory paper theme",
+      "caption": "Find in the document"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "sandboxed-ui",
+  "pluginApi": 1,
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "markdown-vista",
+        "title": "Markdown Vista",
+        "extensions": [
+          ".md",
+          ".markdown",
+          ".mdx",
+          ".mdown"
+        ],
+        "entry": "editor/index.html",
+        "frame": "isolated",
+        "priority": "option"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ]
+}

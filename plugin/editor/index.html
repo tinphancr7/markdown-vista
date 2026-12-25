@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown Vista</title>
+</head>
+<body class="booting">
+<header id="bar">
+<div class="leading"><button id="outline" data-hint="toc" aria-controls="toc" aria-expanded="false" data-icon="list"><span data-t="toc"></span></button><button id="back" data-icon="back" data-hint="backHint" data-name="back" hidden><span data-t="back"></span></button></div>
+<div id="modes" role="group" data-aria="modes">
+<button id="preview" data-icon="eye" data-hint="previewHint" data-name="preview" aria-pressed="true"><span data-t="preview"></span></button>
+<button id="split" data-icon="split" data-hint="splitHint" data-name="split" aria-pressed="false"><span data-t="split"></span></button>
+<button id="read" data-icon="book" data-hint="readHint" data-name="read"><span data-t="read"></span></button>
+</div>
+<div id="tools">
+<button id="search" data-icon="search" data-hint="find" data-name="findLabel" aria-expanded="false" aria-controls="findbar"></button>
+<button id="format" aria-controls="prefs" data-hint="appearance" aria-expanded="false"><b>Aa</b></button>
+<button id="help" data-hint="keysHint" data-name="keys"><b>?</b></button>
+<button id="export" data-icon="save" data-hint="exportHint" data-name="export" aria-controls="share" aria-expanded="false"><span data-t="export"></span></button>
+</div>
+</header>
+<div id="prefs" class="panel" role="dialog" data-aria="appearance" hidden>
+<div class="row"><strong data-t="appearance"></strong><button id="prefsClose" data-hint="close" data-icon="close"></button></div>
+<label class="setting"><span data-t="language"></span><select id="lang"><option value="auto" data-t="followOrca"></option><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></label>
+<div class="tabs" role="tablist" data-aria="appearance"><button id="tabPage" role="tab" aria-controls="panePage" aria-selected="true" data-t="tabPage"></button><button id="tabEditor" role="tab" aria-controls="paneEditor" aria-selected="false" tabindex="-1" data-t="tabEditor"></button></div>
+<div id="panePage" role="tabpanel" aria-labelledby="tabPage">
+<div id="themes" role="group" data-aria="palette"></div>
+<section role="group" aria-labelledby="groupText"><div class="group" id="groupText" data-t="groupText"></div>
+<label class="setting"><span data-t="font"></span><select id="font"><option value="auto" data-t="fontAuto"></option><option value="sans" data-t="fontSans"></option><option value="serif" data-t="fontSerif"></option><option value="mono" data-t="fontMono"></option></select></label>
+<div class="setting"><span data-t="size"></span><div class="counter"><button id="minus" data-hint="smaller">−</button><output id="size"></output><button id="plus" data-hint="larger">+</button></div></div>
+<label class="setting"><span data-t="spacing"></span><select id="spacing"><option value="1.5" data-t="compact"></option><option value="1.7" data-t="normal"></option><option value="1.9" data-t="relaxed"></option></select></label>
+<label class="setting"><span data-t="wide"></span><input id="wide" type="checkbox"></label>
+<label class="setting"><span data-t="breaks"></span><input id="breaks" type="checkbox"></label>
+</section>
+<section role="group" aria-labelledby="groupCode"><div class="group" id="groupCode" data-t="groupCode"></div>
+<label class="setting"><span data-t="wrap"></span><input id="wrap" type="checkbox"></label>
+<label class="setting"><span data-t="numbers"></span><input id="numbers" type="checkbox"></label>
+</section>
+</div>
+<div id="paneEditor" role="tabpanel" aria-labelledby="tabEditor" hidden>
+<label class="setting"><span data-t="axis"></span><select id="axis"><option value="auto" data-t="auto"></option><option value="row" data-t="row"></option><option value="column" data-t="column"></option></select></label>
+<label class="setting"><span data-t="toolbar"></span><input id="toolbarOn" type="checkbox"></label>
+<label class="setting"><span data-t="numbers"></span><input id="gutter" type="checkbox"></label>
+<label class="setting"><span data-t="sync"></span><input id="sync" type="checkbox"></label>
+</div>
+<div class="foot"><button id="reset" data-t="reset"></button><button id="prefsKeys" data-t="keysShort"></button></div>
+</div>
+<div id="share" class="panel" role="dialog" data-aria="exportTitle" hidden>
+<div class="row"><strong data-t="exportTitle"></strong><button id="shareClose" data-hint="close" data-icon="close"></button></div>
+<label class="setting"><span data-t="exportTheme"></span><select id="exportTheme"><option value="current" data-t="asShown"></option><option value="light" data-t="lightPage"></option><option value="dark" data-t="darkPage"></option></select></label>
+<button id="saveHtml" class="wideButton" data-icon="save"><span data-t="saveHtml"></span></button>
+<p data-t="saveHtmlNote"></p>
+<button id="copyRich" class="wideButton" data-icon="copy"><span data-t="copyRich"></span></button>
+<p data-t="copyRichNote"></p>
+</div>
+<div id="workspace">
+<nav hidden id="toc" data-aria="toc">
+<div class="row"><strong data-t="toc"></strong><button id="close" data-hint="closeToc" data-icon="close"></button></div>
+<label id="find" data-icon="search"><input id="query" type="search" data-placeholder="findHeading" data-aria="findHeading" autocomplete="off"></label>
+<div id="links"></div>
+<div id="stats"></div>
+</nav>
+<main id="panes">
+<div hidden id="source">
+<div id="toolbar" role="toolbar" data-aria="toolbar" hidden>
+<select id="level" data-aria="levelHint"><option value="0" data-t="plainText"></option><option value="1" data-t="heading1"></option><option value="2" data-t="heading2"></option><option value="3" data-t="heading3"></option><option value="4" data-t="heading4"></option><option value="5" data-t="heading5"></option><option value="6" data-t="heading6"></option></select>
+<span><button type="button" data-cmd="bold" data-hint="boldHint" aria-pressed="false"><b>B</b></button><button type="button" data-cmd="italic" data-hint="italicHint" aria-pressed="false"><i>I</i></button><button type="button" data-cmd="strike" data-hint="strikeHint" aria-pressed="false"><s>S</s></button><button type="button" data-cmd="code" data-hint="codeHint" aria-pressed="false" data-icon="code"></button></span>
+<span><button type="button" data-cmd="bullet" data-hint="bulletHint" aria-pressed="false" data-icon="bullet"></button><button type="button" data-cmd="number" data-hint="numberHint" aria-pressed="false" data-icon="number"></button><button type="button" data-cmd="task" data-hint="taskHint" aria-pressed="false" data-icon="task"></button><button type="button" data-cmd="quote" data-hint="quoteHint" aria-pressed="false" data-icon="quote"></button></span>
+<span><button type="button" data-cmd="link" data-hint="linkHint" data-icon="link"></button><button type="button" data-cmd="table" data-hint="tableHint" data-icon="table"></button><button type="button" data-cmd="codeBlock" data-hint="codeBlockHint" data-icon="codeBlock"></button><button type="button" data-cmd="diagram" data-hint="diagramHint" data-icon="diagram"></button></span>
+</div>
+</div>
+<div hidden id="divider" tabindex="0" role="separator" data-hint="dividerHint" data-name="divider" aria-valuemin="28" aria-valuemax="72"></div>
+<div id="view" tabindex="0" role="region" data-aria="view"><article id="page"></article></div>
+<div id="findbar" role="search" hidden>
+<input id="findText" type="text" data-placeholder="findLabel" data-aria="findLabel" autocomplete="off" spellcheck="false">
+<output id="findCount" for="findText"></output>
+<button id="findPrev" data-hint="previous" data-icon="up"></button><button id="findNext" data-hint="next" data-icon="chevron"></button><button id="findClose" data-hint="closeEsc" data-icon="close"></button>
+</div>
+</main>
+</div>
+<button id="exit" hidden data-icon="minimize" data-hint="exitHint"><span data-t="exit"></span></button>
+<div id="notice" role="status" hidden></div>
+<dialog id="viewer" data-aria="viewer">
+<div class="row"><strong>Mermaid</strong><div class="zoomTools">
+<button id="out" data-hint="zoomOut" data-icon="minus"></button><button id="scale" title="100%">100%</button><button id="in" data-hint="zoomIn" data-icon="plus"></button>
+<button id="fit" data-hint="fit" data-icon="fit"></button><button id="savePng" data-icon="save" data-hint="savePng">PNG</button><button id="saveSvg" data-icon="save" data-hint="saveSvg">SVG</button><button id="dismiss" data-hint="closeEsc" data-icon="close"></button></div></div>
+<div id="canvas" tabindex="0" data-aria="canvas"></div>
+</dialog>
+<dialog id="keys" class="panel" data-aria="keys">
+<div class="row"><strong data-t="keys"></strong><button id="keysClose" data-hint="closeEsc" data-icon="close"></button></div>
+<div id="keyList"></div>
+</dialog>
+<script src="./mermaid.js"></script>
+<script src="./app.js"></script>
+</body></html>
