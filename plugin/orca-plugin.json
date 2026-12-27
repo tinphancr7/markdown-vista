@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "markdown-vista",
   "name": "Markdown Vista",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Read, navigate and edit Markdown offline: split view with a formatting toolbar, search, tickable checklists, Mermaid, KaTeX and export. English and Vietnamese.",
   "license": "MIT",
   "icon": "media/icon.png",

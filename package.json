@@ -1,6 +1,6 @@
 {
   "name": "markdownvista",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "scripts": {
     "test": "node tests/run.mjs",
     "build": "node build.mjs"

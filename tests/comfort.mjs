@@ -124,10 +124,21 @@ const cases={
   const r=await open('',{readOnly:true});assert.equal(await r.p.innerText('.empty'),'This document is empty.')
   return[x,y,r]
  },
+ async 'contents follow the chosen heading'(){
+  // The last sections are too short to reach the top of the page
+  const text='# Top\n\n'+'text\n\n'.repeat(30)+['One','Two','Three'].map(n=>'## '+n+'\n\nshort\n\n').join('')
+  const x=await open(text,{saved:{toc:true}}),{p}=x,now=()=>p.locator('[aria-current]').innerText()
+  for(const name of ['One','Three','Two','Top','Two']){await p.locator('.jump',{hasText:name}).click();await wait(p,120);assert.equal(await now(),name)}
+  // Outside edits keep the choice, scrolling gives it up
+  await p.evaluate(()=>replace(session.value.replace('short','brief')));await x.ready();await wait(p,120);assert.equal(await now(),'Two')
+  await p.evaluate(()=>{view.scrollTop=0});await wait(p,120);assert.equal(await now(),'Top')
+  await p.evaluate(()=>{view.scrollTop=view.scrollHeight});await wait(p,120);assert.equal(await now(),'Three')
+  return[x]
+ },
  async 'appearance panel'(){
   const x=await open('```js\nlet a\n```',{saved:{theme:'paper',size:20,lang:'vi'}}),{p}=x
   await p.click('#format');await p.click('#reset');await wait(p,200)
-  assert.deepEqual(await p.evaluate(()=>[window.saved.theme,window.saved.size,window.saved.lang]),['auto',16,'vi'],'language is kept')
+  assert.deepEqual(await p.evaluate(()=>[window.saved.theme,window.saved.size,window.saved.lang]),['auto',14,'vi'],'language is kept')
   await p.click('#notice button');await wait(p,200);assert.deepEqual(await p.evaluate(()=>[window.saved.theme,window.saved.size]),['paper',20])
   await p.keyboard.press('Escape')
   for(const width of [320,420]){await p.setViewportSize({width,height:600});await p.evaluate(()=>{back.hidden=false});assert(await p.evaluate(()=>bar.scrollWidth<=innerWidth),'toolbar '+width);await p.click('#format');assert(await p.evaluate(()=>{const r=prefs.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&prefs.scrollWidth<=prefs.clientWidth}),'panel '+width);await p.keyboard.press('Escape')}

@@ -206,7 +206,7 @@ export function viewport(config,updateOutline,onEdit,persist,onTrail){
     }
     last=capture()
     syncSource()
-    updateOutline()
+    updateOutline(el)
   }
   /** Returns to where the reader was before the last jump. */
   function back(){

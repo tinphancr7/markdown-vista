@@ -15,7 +15,7 @@ const page=$('page'),view=$('view'),toc=$('toc'),prefs=$('prefs'),share=$('share
 const style=document.createElement('style')
 style.textContent=css+'\n'+KATEX_STYLE
 document.head.append(style)
-const defaults={theme:'auto',font:'auto',size:16,spacing:'1.7',axis:'auto',wide:false,numbers:false,wrap:true,breaks:false,sync:true,toolbar:true,gutter:false,width:50,height:50}
+const defaults={theme:'auto',font:'auto',size:14,spacing:'1.7',axis:'auto',wide:false,numbers:false,wrap:true,breaks:false,sync:true,toolbar:true,gutter:false,width:50,height:50}
 const config={...defaults,lang:'auto',exportTheme:'current',split:false,toc:false,imagesNote:false}
 const themes={auto:['followOrca','linear-gradient(115deg,#fff 50%,#202833 50%)'],light:['GitHub Light','#ffffff'],dark:['GitHub Dark','#0d1117'],paper:['paper','#faf4e7'],night:['One Dark','#282c34'],nord:['Nord','#2e3440'],contrast:['contrast','linear-gradient(115deg,#000 50%,#fff 50%)']}
 const switches=['wide','numbers','wrap','breaks','sync','toolbar','gutter'],choices=['spacing','axis','lang','font','exportTheme']
@@ -27,7 +27,7 @@ const outline=createOutline(node=>{
   vp.jump(node)
   view.focus({preventScroll:true})
 })
-const vp=viewport(config,()=>outline.update(true),edit,persist,some=>{$('back').hidden=!some})
+const vp=viewport(config,target=>outline.update(true,target),edit,persist,some=>{$('back').hidden=!some})
 const find=createFind(page,view,vp.reveal)
 const unsaved=new Set()
 /** Saves only the named settings, so tabs open at the same time do not undo each other's choices. */

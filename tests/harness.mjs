@@ -15,7 +15,7 @@ const policy="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'
 export async function open(text,{width=1100,height=850,readOnly=false,locale='en',saved=null}={}){
   const browser=await launch()
   const p=await browser.newPage({viewport:{width,height}})
-  p.setDefaultTimeout(6000)
+  p.setDefaultTimeout(6000);p.setDefaultNavigationTimeout(30000)
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
   await p.addInitScript(([text,readOnly,locale,saved])=>{
     let cb;window.changes=[];window.saves=[];window.copies=[];window.events={};window.opened=[]

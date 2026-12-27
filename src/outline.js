@@ -4,7 +4,7 @@ import {t} from './i18n.js'
 export function createOutline(go){
   const query=$('query'),links=$('links'),view=$('view'),toc=$('toc')
   const collapsed=new Set()
-  let items=[],matching=[],active
+  let items=[],matching=[],active,chosen
   const simplify=value=>value.normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replaceAll('đ','d')
   function revealActive(){
     if(toc.hidden||query.value)return
@@ -15,7 +15,10 @@ export function createOutline(go){
     if(pos.top<bounds.top)links.scrollTop-=bounds.top-pos.top+5
     else if(pos.bottom>bounds.bottom)links.scrollTop+=pos.bottom-bounds.bottom+5
   }
-  function update(force=false){
+  /** Marks the current section. `target` is the heading just jumped to, if any. */
+  function update(force=false,target){
+    if(target)chosen={node:target,top:view.scrollTop}
+    else if(chosen&&Math.abs(view.scrollTop-chosen.top)>=1)chosen=null
     const top=view.getBoundingClientRect().top+48
     const end=view.scrollHeight>view.clientHeight&&view.scrollTop>=view.scrollHeight-view.clientHeight-1
     let next
@@ -25,6 +28,8 @@ export function createOutline(go){
       if(!end&&pos>top)break
       next=item
     }
+    // Near the end the page cannot scroll far enough to bring every heading to the top.
+    if(end&&chosen)next=items.find(i=>i.node===chosen.node)||next
     if(!next&&view.scrollTop===0)next=items.find(i=>i.node?.getClientRects().length)
     if(next===active&&!force)return
     if(active){active.button.removeAttribute('aria-current');active.row.classList.remove('current')}
@@ -98,6 +103,6 @@ export function createOutline(go){
     if(e.key==='Escape'&&query.value){e.preventDefault();e.stopPropagation();query.value='';filter()}
   }
   // Same headings, new elements: keep the list and only follow the replacements.
-  const relink=list=>list.forEach((i,n)=>{if(items[n])items[n].node=i.node})
+  const relink=list=>list.forEach((i,n)=>{if(!items[n])return;if(chosen?.node===items[n].node)chosen.node=i.node;items[n].node=i.node})
   return {build,relink,update,clear:()=>{query.value='';filter()}}
 }

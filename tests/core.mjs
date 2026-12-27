@@ -5,7 +5,7 @@ process.chdir(root)
 const browser=await launch()
 try{
  const p=await browser.newPage({viewport:{width:840,height:1100}})
- p.setDefaultTimeout(4500)
+ p.setDefaultTimeout(4500);p.setDefaultNavigationTimeout(30000)
  const errors=[]
  p.on('pageerror',e=>{errors.push(e.message);console.log(e)})
  p.on('console',e=>{if(['error','warning'].includes(e.type()))console.log(e.text().slice(0,120))})
@@ -17,7 +17,7 @@ try{
    window.replace=text=>{session.value=text;cb(text)}
    window.events={}
    window.orca={storage:{get:async()=>null,set:async(k,v)=>window.saved=v},document:{session:async()=>session},on:(n,f)=>window.events[n]=f,files:{saveAs:async opts=>{window.html=opts.data;return {status:'saved'}}}}
- },fs.readFileSync('Vi-du.md','utf8'))
+ },fs.readFileSync('tests/sample.md','utf8'))
  await p.goto(page)
  await p.waitForSelector('#page h1',{timeout:3500})
  await p.waitForSelector('#export:enabled',{timeout:4500})
@@ -26,7 +26,7 @@ try{
  fs.mkdirSync(base,{recursive:true})
  const size=async(width,height=760)=>{await p.setViewportSize({width,height});await p.waitForTimeout(120)}
  const shot=async name=>p.screenshot({path:base+name+'.png'})
- const sample=fs.readFileSync('Vi-du.md','utf8')
+ const sample=fs.readFileSync('tests/sample.md','utf8')
  const show=async text=>{await p.evaluate(t=>{window.replace(t);document.querySelector('#view').scrollTop=0;document.querySelector('#source').scrollTop=0},text);await p.waitForSelector('#export:enabled',{timeout:4000});await p.waitForTimeout(220)}
  const theme=async id=>{await p.click('#format');await p.click('button[data-theme='+id+']');await p.click('#format');await p.waitForSelector('#export:enabled',{timeout:4000});await p.waitForTimeout(160)}
 
@@ -78,7 +78,7 @@ try{
  await p.keyboard.press('Escape')
  assert.equal(await p.evaluate(()=>document.activeElement.id),'format')
  await pause()
- assert(await p.evaluate(()=>saved.numbers&&saved.size===17&&saved.theme==='light'))
+ assert(await p.evaluate(()=>saved.numbers&&saved.size===15&&saved.theme==='light'))
  await click('#format');await click('#minus');await p.keyboard.press('Escape')
  await click('#split')
  await p.locator('.cm-content').focus()
